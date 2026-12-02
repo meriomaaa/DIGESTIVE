@@ -1,0 +1,891 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#8B0000">
+  <meta name="description" content="Digestive System Unit question bank - Anatomy, Histology, Physiology, Biochemistry (AR / FR / EN, works offline)">
+  <!-- Phase 6: PWA -->
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+  <link rel="apple-touch-icon" href="icons/icon-192.png">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Digestive QBank">
+  <!-- Phase 6: apply saved language BEFORE first paint (no RTL/LTR flash) -->
+  <script>try{var _l=localStorage.getItem('unit_lang');if(_l==='fr'||_l==='en'){document.documentElement.lang=_l;document.documentElement.dir='ltr';}}catch(e){}</script>
+  <title>Digestive Question Bank</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <canvas id="bg" aria-hidden="true"></canvas>
+  <div class="pulse" aria-hidden="true"></div>
+
+  <header class="navbar">
+    <a class="logo" href="#" id="logoLink" aria-label="Home" data-i18n-aria="home">
+      <span class="logo-mark"><i class="fa-solid fa-stethoscope"></i></span>
+      <span class="logo-text">MedBank</span>
+    </a>
+    <nav class="nav-actions">
+      <span class="net-pill" id="netPill" hidden role="status"><i class="fa-solid fa-wifi"></i><span data-i18n="offlineNow">Offline mode</span></span>
+      <button class="nav-btn" id="btnReview" type="button">
+        <i class="fa-solid fa-repeat"></i><span data-i18n="review">Review</span>
+        <em class="nav-dot" id="reviewDot" hidden>0</em>
+      </button>
+      <button class="nav-btn" id="btnWrong" type="button">
+        <i class="fa-solid fa-circle-xmark"></i><span data-i18n="wrong">Wrong Questions</span>
+      </button>
+      <button class="nav-btn" id="btnFlash" type="button">
+        <i class="fa-solid fa-clone"></i><span data-i18n="flash">Flashcards</span>
+      </button>
+      <button class="nav-btn" id="btnOffline" type="button">
+        <i class="fa-solid fa-download"></i><span data-i18n="offlineBtn">Download for Offline Use</span>
+      </button>
+      <button class="icon-btn" id="btnSettings" type="button" data-i18n-aria="settings" aria-label="Settings" data-i18n-title="settings" title="Settings">
+        <i class="fa-solid fa-gear"></i>
+      </button>
+      <button class="lang-btn" id="btnLang" type="button" data-i18n-aria="langBtn" aria-label="Change language">
+        <i class="fa-solid fa-language"></i><b id="langCode">AR</b>
+      </button>
+    </nav>
+  </header>
+
+  <main class="container">
+
+    <!-- ============ VIEW 1: HOME (subjects) ============ -->
+    <div class="view" id="viewHome">
+      <section class="hero">
+        <h1 class="title" data-i18n="title">🩺 وحدة الجهاز الهضمي – بنك الأسئلة</h1>
+        <p class="subtitle" data-i18n="subtitle"></p>
+      </section>
+
+      <section class="grid" id="grid">
+        <button class="card glass" type="button" data-subject="anatomy" style="--i:0">
+          <span class="card-icon"><i class="fa-solid fa-bone"></i></span>
+          <h2 data-i18n="anatomy">Anatomy</h2>
+          <span class="badge"><b data-count="anatomy">–</b> <span data-i18n="questions">questions</span></span>
+          <span class="card-arrow"><i class="fa-solid fa-arrow-right"></i></span>
+        </button>
+
+        <button class="card glass" type="button" data-subject="histology" style="--i:1">
+          <span class="card-icon"><i class="fa-solid fa-microscope"></i></span>
+          <h2 data-i18n="histology">Histology</h2>
+          <span class="badge"><b data-count="histology">–</b> <span data-i18n="questions">questions</span></span>
+          <span class="card-arrow"><i class="fa-solid fa-arrow-right"></i></span>
+        </button>
+
+        <button class="card glass" type="button" data-subject="physiology" style="--i:2">
+          <span class="card-icon"><i class="fa-solid fa-heart-pulse"></i></span>
+          <h2 data-i18n="physiology">Physiology</h2>
+          <span class="badge"><b data-count="physiology">–</b> <span data-i18n="questions">questions</span></span>
+          <span class="card-arrow"><i class="fa-solid fa-arrow-right"></i></span>
+        </button>
+
+        <button class="card glass" type="button" data-subject="biochemistry" style="--i:3">
+          <span class="card-icon"><i class="fa-solid fa-flask"></i></span>
+          <h2 data-i18n="biochemistry">Biochemistry</h2>
+          <span class="badge"><b data-count="biochemistry">–</b> <span data-i18n="questions">questions</span></span>
+          <span class="card-arrow"><i class="fa-solid fa-arrow-right"></i></span>
+        </button>
+
+        <button class="card gold" type="button" data-subject="full-exam" style="--i:4">
+          <span class="card-icon"><i class="fa-solid fa-trophy"></i></span>
+          <div class="gold-body">
+            <h2 data-i18n="exam">🏆 Full Unit Exam Simulation</h2>
+            <p data-i18n="examCaption">{n} questions • 60-minute timer • Detailed report + comparison with your previous attempts.</p>
+          </div>
+          <span class="card-arrow"><i class="fa-solid fa-arrow-right"></i></span>
+        </button>
+
+        <!-- Phase 7: challenge a friend -->
+        <button class="card gold challenge" type="button" data-subject="challenge" id="btnChallenge" style="--i:5">
+          <span class="card-icon"><i class="fa-solid fa-khanda"></i></span>
+          <div class="gold-body">
+            <h2 data-i18n="challenge">⚔️ Challenge a Friend</h2>
+            <p data-i18n="challengeCaption">Two players, one device. Take turns answering — the best score wins!</p>
+          </div>
+          <span class="card-arrow"><i class="fa-solid fa-arrow-right"></i></span>
+        </button>
+
+        <!-- Phase 8: upload your own lesson + custom unit exam -->
+        <button class="card gold upload" type="button" data-subject="upload" id="btnUploadOpen" style="--i:6">
+          <span class="card-icon"><i class="fa-solid fa-cloud-arrow-up"></i></span>
+          <div class="gold-body">
+            <h2 data-i18n="uploadCard">📤 Upload Your Own Lesson</h2>
+            <p data-i18n="uploadCardCaption">Import a JSON file or type your own questions. They work everywhere: review, flashcards, stats and challenges.</p>
+          </div>
+          <span class="card-arrow"><i class="fa-solid fa-arrow-right"></i></span>
+        </button>
+
+        <button class="card gold custom-exam" type="button" data-subject="custom-exam" id="btnCustomExam" style="--i:7" hidden>
+          <span class="card-icon"><i class="fa-solid fa-sliders"></i></span>
+          <div class="gold-body">
+            <h2 data-i18n="customExam">🏆 Custom Unit Exam</h2>
+            <p id="customExamCaption" data-i18n="customExamCaption">Built-in questions + your uploaded ones, mixed in one exam.</p>
+          </div>
+          <span class="card-arrow"><i class="fa-solid fa-arrow-right"></i></span>
+        </button>
+      </section>
+
+      <!-- Phase 8: my uploaded lessons (shown only when uploads exist) -->
+      <section class="my-uploads" id="myUploads" hidden aria-labelledby="myUploadsTitle">
+        <div class="mu-head">
+          <h2 class="section-label" id="myUploadsTitle"><i class="fa-solid fa-folder-open"></i><span data-i18n="myUploads">📚 My Uploaded Lessons</span></h2>
+          <button class="btn btn-sm btn-up" id="btnExportUploads" type="button"><i class="fa-solid fa-file-export"></i><span data-i18n="exportUploads">📤 Export All My Uploads</span></button>
+        </div>
+        <div class="up-grid" id="myUploadsGrid"></div>
+      </section>
+
+      <!-- Phase 7: global stats dashboard -->
+      <section class="dash" id="statsDash" aria-labelledby="dashTitle">
+        <h2 class="section-label" id="dashTitle"><i class="fa-solid fa-chart-line"></i><span data-i18n="dashTitle">📊 My Stats</span></h2>
+        <div class="dash-tiles">
+          <div class="dash-tile panel"><i class="fa-solid fa-circle-check"></i><b id="dsAnswered">0</b><span data-i18n="dsAnswered">Questions answered</span></div>
+          <div class="dash-tile panel">
+            <div class="ring" id="dsAccRing" style="--p:0"><b id="dsAccuracy">0%</b></div>
+            <span data-i18n="dsAccuracy">Overall accuracy</span>
+          </div>
+          <div class="dash-tile panel dash-gold"><i class="fa-solid fa-trophy"></i><b id="dsBestExam">—</b><span data-i18n="dsBestExam">Best Full Unit Exam</span></div>
+          <div class="dash-tile panel"><i class="fa-solid fa-clone"></i><b id="dsFlash">0</b><span data-i18n="dsFlash">Flashcards</span></div>
+          <div class="dash-tile panel dash-wide"><i class="fa-solid fa-clock-rotate-left"></i><b id="dsLastExam">—</b><span data-i18n="dsLastExam">Last Full Unit Exam</span></div>
+        </div>
+        <div class="dash-subjects panel">
+          <div class="dash-sub-head">
+            <span data-i18n="dsSubject">Subject</span>
+            <span data-i18n="dsProgress">Answered</span>
+            <span data-i18n="dsAcc">Accuracy</span>
+            <span data-i18n="dsWrongLeft">Wrong left</span>
+          </div>
+          <div id="dsSubjects"></div>
+        </div>
+      </section>
+    </div>
+
+    <!-- ============ VIEW 2: SUBJECT HOME (lessons) ============ -->
+    <div class="view" id="viewSubject" hidden>
+      <button class="back-btn" id="btnBackSubjects" type="button">
+        <i class="fa-solid fa-arrow-left"></i><span data-i18n="backSubjects">Back to Subjects</span>
+      </button>
+
+      <header class="subject-head">
+        <span class="card-icon" id="subjIcon"></span>
+        <div class="sh-body">
+          <h1 id="subjTitle"></h1>
+          <div class="sh-meta"><span id="subjMeta"></span><b class="quiz-counter" id="subjPct"></b></div>
+          <div class="progress"><i id="subjProgress"></i></div>
+        </div>
+      </header>
+
+      <section class="feature-row">
+        <button class="card glass feature" type="button" id="btnAllLessons">
+          <span class="card-icon"><i class="fa-solid fa-layer-group"></i></span>
+          <div>
+            <h2 id="allLessonsTitle"></h2>
+            <p id="allLessonsCaption"></p>
+          </div>
+          <span class="card-arrow"><i class="fa-solid fa-arrow-right"></i></span>
+        </button>
+        <button class="card gold feature" type="button" id="btnSubjExam">
+          <span class="card-icon"><i class="fa-solid fa-stopwatch"></i></span>
+          <div class="gold-body">
+            <h2 id="subjExamTitle"></h2>
+            <p id="subjExamCaption"></p>
+          </div>
+          <span class="card-arrow"><i class="fa-solid fa-arrow-right"></i></span>
+        </button>
+      </section>
+
+      <h2 class="section-label"><i class="fa-solid fa-book-open"></i><span data-i18n="lessons">Lessons</span></h2>
+      <section class="lesson-grid" id="lessonGrid"></section>
+    </div>
+
+    <!-- ============ VIEW 3: QUIZ (question view) ============ -->
+    <div class="view" id="viewQuiz" hidden>
+      <div class="quiz-bar">
+        <button class="back-btn" id="btnBackLessons" type="button">
+          <i class="fa-solid fa-arrow-left"></i><span data-i18n="backLessons">Back to Lessons</span>
+        </button>
+        <div class="right">
+          <span class="quiz-counter" id="quizCounter">1 / 1</span>
+          <button class="icon-btn" id="btnReset" type="button" data-i18n-title="reset" title="Reset answers" data-i18n-aria="reset" aria-label="Reset answers">
+            <i class="fa-solid fa-rotate-left"></i>
+          </button>
+        </div>
+      </div>
+
+      <div class="quiz-wrap">
+        <p class="quiz-title" id="quizTitle"></p>
+        <div class="progress"><i id="quizProgress"></i></div>
+
+        <article class="q-card panel" id="qCard">
+          <!-- Phase 5: annotation editor (above the question) -->
+          <section class="annot-editor" id="annotEditor" hidden data-i18n-aria="aeTitle" aria-label="Annotation editor">
+            <div class="ae-row">
+              <div class="ae-group">
+                <span class="ae-label"><i class="fa-solid fa-sliders"></i><span data-i18n="aeTool">Tool</span></span>
+                <div class="seg" role="group" aria-label="Tool" id="aeModes">
+                  <button type="button" data-mode="highlight" class="active"><i class="fa-solid fa-highlighter"></i><span data-i18n="aeHighlight">Highlight</span></button>
+                  <button type="button" data-mode="pen"><i class="fa-solid fa-pencil"></i><span data-i18n="aePencil">Pencil</span></button>
+                </div>
+              </div>
+              <div class="ae-group" id="aeHlGroup">
+                <span class="ae-label"><span data-i18n="aeHlColor">Highlight color</span></span>
+                <div class="swatches" id="aeHlColors">
+                  <button type="button" class="sw sw-yellow active" data-color="yellow" aria-label="Yellow"></button>
+                  <button type="button" class="sw sw-green" data-color="green" aria-label="Green"></button>
+                  <button type="button" class="sw sw-blue" data-color="blue" aria-label="Blue"></button>
+                </div>
+                <button type="button" class="link-btn" id="aeClearHl"><i class="fa-solid fa-eraser"></i><span data-i18n="aeClearHl">Clear highlights</span></button>
+              </div>
+              <div class="ae-group" id="aePenGroup" hidden>
+                <span class="ae-label"><span data-i18n="aePenColor">Pen color</span></span>
+                <div class="swatches" id="aePenColors">
+                  <button type="button" class="sw sw-red active" data-color="#EF4444" aria-label="Red"></button>
+                  <button type="button" class="sw sw-cyan" data-color="#06B6D4" aria-label="Cyan"></button>
+                  <button type="button" class="sw sw-gold" data-color="#FFD700" aria-label="Gold"></button>
+                  <button type="button" class="sw sw-white" data-color="#FFFFFF" aria-label="White"></button>
+                </div>
+                <label class="size-ctl"><span data-i18n="aeSize">Thickness</span>
+                  <input type="range" id="aeSize" min="1" max="12" value="3"></label>
+                <button type="button" class="link-btn" id="aeClearDraw"><i class="fa-solid fa-trash-can"></i><span data-i18n="aeClearDraw">Clear drawing</span></button>
+              </div>
+            </div>
+            <label class="ae-note-label" for="aeNote"><i class="fa-solid fa-note-sticky"></i><span data-i18n="aeNote">Personal note</span></label>
+            <textarea class="ae-note" id="aeNote" rows="3" maxlength="1500" data-i18n-placeholder="aeNotePh" placeholder="Write your own note for this question..."></textarea>
+            <div class="ae-actions">
+              <button class="btn btn-sm" id="aeCancel" type="button" data-i18n="cancel">Cancel</button>
+              <button class="btn btn-primary btn-sm" id="aeSave" type="button"><i class="fa-solid fa-floppy-disk"></i><span data-i18n="aeSave">Save</span></button>
+            </div>
+          </section>
+          <canvas class="annot-canvas" id="annotCanvas" aria-hidden="true"></canvas>
+          <div class="q-meta" id="qMeta"></div>
+          <h2 class="q-text" id="qText"></h2>
+          <ul class="options" id="qOptions"></ul>
+          <div class="feedback" id="qFeedback" hidden></div>
+          <div class="annot-note" id="annotNoteView" hidden></div>
+          <div class="q-tools" id="qTools">
+            <button class="btn btn-sm" id="btnAnnotate" type="button"><i class="fa-solid fa-pen-to-square"></i><span data-i18n="aeOpen">✏️ Edit &amp; Annotate</span></button>
+          </div>
+        </article>
+
+        <div class="quiz-nav">
+          <button class="btn" id="btnPrev" type="button"><i class="fa-solid fa-arrow-left"></i><span data-i18n="prev">Previous</span></button>
+          <button class="btn btn-primary" id="btnNext" type="button"><span data-i18n="next">Next</span><i class="fa-solid fa-arrow-right"></i></button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ============ VIEW 4: EXAM (subject exam + full unit exam share this view) ============ -->
+    <div class="view" id="viewExam" hidden>
+      <div class="exam-top panel">
+        <div class="exam-top-row">
+          <button class="icon-btn" id="btnExamExit" type="button" data-i18n-aria="exitExam" aria-label="Exit exam"><i class="fa-solid fa-xmark"></i></button>
+          <div class="exam-title-wrap">
+            <h2 id="examTitle"></h2>
+            <span class="quiz-counter" id="examCounter">1 / 1</span>
+          </div>
+          <div class="timer" id="examTimer" hidden role="timer" aria-live="off">
+            <i class="fa-regular fa-clock"></i><span id="examTimerText">60:00</span>
+          </div>
+          <button class="btn btn-gold btn-sm" id="btnExamSubmit" type="button">
+            <i class="fa-solid fa-flag-checkered"></i><span data-i18n="submitExam">Submit Exam</span>
+          </button>
+        </div>
+        <div class="progress"><i id="examProgress"></i></div>
+      </div>
+
+      <div class="exam-layout">
+        <div class="exam-main">
+          <article class="q-card panel" id="exCard">
+            <div class="q-meta" id="exMeta"></div>
+            <h2 class="q-text" id="exText"></h2>
+            <ul class="options" id="exOptions"></ul>
+            <div class="ex-tools">
+              <button class="link-btn" id="btnExClear" type="button"><i class="fa-solid fa-eraser"></i><span data-i18n="clearAnswer">Clear answer</span></button>
+            </div>
+          </article>
+          <div class="quiz-nav">
+            <button class="btn" id="btnExPrev" type="button"><i class="fa-solid fa-arrow-left"></i><span data-i18n="prev">Previous</span></button>
+            <button class="btn btn-primary" id="btnExNext" type="button"><span data-i18n="next">Next</span><i class="fa-solid fa-arrow-right"></i></button>
+          </div>
+        </div>
+
+        <aside class="palette-box panel" data-i18n-aria="palette" aria-label="Question palette">
+          <h3><i class="fa-solid fa-table-cells"></i><span data-i18n="palette">Question palette</span></h3>
+          <div class="palette" id="examPalette"></div>
+          <ul class="legend">
+            <li><i class="lg answered"></i><span data-i18n="legAnswered">Answered</span></li>
+            <li><i class="lg current"></i><span data-i18n="legCurrent">Current</span></li>
+            <li><i class="lg empty"></i><span data-i18n="legEmpty">Unanswered</span></li>
+          </ul>
+          <p class="palette-note" id="examAnswered"></p>
+        </aside>
+      </div>
+    </div>
+
+    <!-- ============ VIEW 5: RESULTS (subject exam + full unit exam) ============ -->
+    <div class="view" id="viewResults" hidden>
+      <section class="res-hero panel">
+        <div class="score-ring" id="scoreRing" style="--p:0">
+          <div class="score-in"><b id="resScore">0</b><span id="resOutOf">/ 40</span></div>
+        </div>
+        <div class="res-info">
+          <h1 id="resTitle"></h1>
+          <div class="res-pct"><b id="resPct">0%</b><span id="resVerdict"></span></div>
+          <div class="res-chips">
+            <span class="chip" id="resTime"></span>
+            <span class="chip" id="resDate"></span>
+            <span class="chip" id="resCounts"></span>
+          </div>
+        </div>
+      </section>
+
+      <section class="res-block panel" id="resBreakdownBox">
+        <h3><i class="fa-solid fa-chart-simple"></i><span data-i18n="bySubject">Breakdown by subject</span></h3>
+        <div id="resBreakdown"></div>
+      </section>
+
+      <section class="res-block panel" id="resCompareBox" hidden>
+        <h3><i class="fa-solid fa-code-compare"></i><span data-i18n="compareTitle">Compare with Previous Attempt</span></h3>
+        <div id="resCompare"></div>
+      </section>
+
+      <section class="res-block panel" id="resSWBox">
+        <h3><i class="fa-solid fa-bullseye"></i><span data-i18n="swTitle">Strengths &amp; Weaknesses</span></h3>
+        <div class="sw-grid" id="resSW"></div>
+      </section>
+
+      <section class="res-review" id="resReviewBox">
+        <div class="review-head">
+          <h3><i class="fa-solid fa-list-check"></i><span data-i18n="rvQByQ">Question-by-question review</span></h3>
+          <div class="seg" role="group" aria-label="Filter">
+            <button type="button" id="fltWrong" data-i18n="onlyWrong">Show only wrong</button>
+            <button type="button" id="fltAll" data-i18n="showAll">Show all</button>
+          </div>
+        </div>
+        <div class="rv-list" id="resReview"></div>
+      </section>
+
+      <div class="res-actions">
+        <button class="btn btn-primary" id="btnRetryExam" type="button"><i class="fa-solid fa-rotate-right"></i><span id="retryLabel"></span></button>
+        <button class="btn" id="btnResBack" type="button"><i class="fa-solid fa-house"></i><span id="resBackLabel"></span></button>
+        <button class="btn btn-gold" id="btnPdf" type="button"><i class="fa-solid fa-file-pdf"></i><span id="pdfLabel">📄 Export Exam Report</span></button>
+      </div>
+    </div>
+
+    <!-- ============ VIEW 6: REVIEW DASHBOARD (spaced repetition, cross-subject) ============ -->
+    <div class="view" id="viewReview" hidden>
+      <button class="back-btn" id="btnReviewBack" type="button">
+        <i class="fa-solid fa-arrow-left"></i><span data-i18n="backHome">Back to Home</span>
+      </button>
+
+      <header class="page-head">
+        <span class="card-icon"><i class="fa-solid fa-repeat"></i></span>
+        <div>
+          <h1 data-i18n="reviewTitle">🔁 Spaced Review</h1>
+          <p data-i18n="reviewSub">Questions you missed come back at the interval you choose, until you answer them right twice in a row.</p>
+        </div>
+      </header>
+
+      <section class="stats-row" data-i18n-aria="statsLabel" aria-label="Review statistics">
+        <div class="stat panel st-due"><i class="fa-solid fa-bell"></i><b id="statDue">0</b><span data-i18n="statDue">Due today</span></div>
+        <div class="stat panel st-wrong"><i class="fa-solid fa-circle-xmark"></i><b id="statWrong">0</b><span data-i18n="statWrong">Total wrong</span></div>
+        <div class="stat panel st-master"><i class="fa-solid fa-award"></i><b id="statMastered">0</b><span data-i18n="statMastered">Mastered</span></div>
+      </section>
+
+      <section class="rv-controls panel">
+        <div class="ctl">
+          <h4><i class="fa-solid fa-filter"></i><span data-i18n="filterSubjects">Subjects</span></h4>
+          <div class="check-row" id="rvSubjects">
+          <label class="check"><input type="checkbox" name="rvSubject" value="anatomy" checked><span><i class="fa-solid fa-check"></i><b data-i18n="anatomy">Anatomy</b></span></label>
+          <label class="check"><input type="checkbox" name="rvSubject" value="histology" checked><span><i class="fa-solid fa-check"></i><b data-i18n="histology">Histology</b></span></label>
+          <label class="check"><input type="checkbox" name="rvSubject" value="physiology" checked><span><i class="fa-solid fa-check"></i><b data-i18n="physiology">Physiology</b></span></label>
+          <label class="check"><input type="checkbox" name="rvSubject" value="biochemistry" checked><span><i class="fa-solid fa-check"></i><b data-i18n="biochemistry">Biochemistry</b></span></label>
+          <label class="check" data-uploads-only hidden><input type="checkbox" name="rvSubject" value="uploads" checked><span><i class="fa-solid fa-check"></i><b data-i18n="myUploadsShort">📚 My uploads</b></span></label>
+          </div>
+        </div>
+        <div class="ctl">
+          <h4><i class="fa-solid fa-hourglass-half"></i><span data-i18n="intervalLabel">Review interval</span></h4>
+          <div class="seg" role="group" data-i18n-aria="intervalLabel" aria-label="Review interval" id="rvInterval">
+            <button type="button" data-hours="24" data-i18n="int24">Every day (24h)</button>
+            <button type="button" data-hours="48" class="active" data-i18n="int48">Every 2 days (48h)</button>
+            <button type="button" data-hours="72" data-i18n="int72">Every 3 days (72h)</button>
+          </div>
+        </div>
+      </section>
+
+      <div class="rv-tabs-row">
+        <div class="seg" role="group" aria-label="List" id="rvTabs">
+          <button type="button" data-tab="due" class="active"><span data-i18n="tabToday">Today's Review</span> <em class="count" id="tabDueCount">0</em></button>
+          <button type="button" data-tab="all"><span data-i18n="tabAll">All wrong questions</span> <em class="count" id="tabAllCount">0</em></button>
+        </div>
+        <div class="rv-actions">
+          <button class="btn btn-gold" id="btnExportMistakes" type="button"><i class="fa-solid fa-file-pdf"></i><span data-i18n="exportMistakes">📄 Export My Mistakes as PDF</span></button>
+          <button class="btn btn-primary" id="btnStartReview" type="button"><i class="fa-solid fa-play"></i><span data-i18n="startReview">Start review</span></button>
+        </div>
+      </div>
+
+      <div class="rev-list" id="reviewList"></div>
+      <div class="empty-state panel" id="reviewEmpty" hidden>
+        <i class="fa-solid fa-circle-check"></i>
+        <p id="reviewEmptyText"></p>
+      </div>
+    </div>
+
+    <!-- ============ VIEW 7: FLASHCARDS (global deck, cross-subject) ============ -->
+    <div class="view" id="viewFlash" hidden>
+      <button class="back-btn" id="btnFlashBack" type="button">
+        <i class="fa-solid fa-arrow-left"></i><span data-i18n="backHome">Back to Home</span>
+      </button>
+
+      <header class="page-head">
+        <span class="card-icon"><i class="fa-solid fa-clone"></i></span>
+        <div>
+          <h1 data-i18n="flashTitle">🃏 Flashcards</h1>
+          <p id="fcDeckInfo"></p>
+        </div>
+      </header>
+
+      <div class="fc-filter">
+        <div class="seg seg-wrap" role="group" data-i18n-aria="filterBySubject" aria-label="Filter by subject" id="fcFilter">
+          <button type="button" data-fc-subject="all" class="active" data-i18n="allSubjects">All</button>
+          <button type="button" data-fc-subject="anatomy" data-i18n="anatomy">Anatomy</button>
+          <button type="button" data-fc-subject="histology" data-i18n="histology">Histology</button>
+          <button type="button" data-fc-subject="physiology" data-i18n="physiology">Physiology</button>
+          <button type="button" data-fc-subject="biochemistry" data-i18n="biochemistry">Biochemistry</button>
+          <button type="button" data-fc-subject="uploads" data-uploads-only hidden data-i18n="myUploadsShort">📚 My uploads</button>
+        </div>
+      </div>
+
+      <div class="fc-stage" id="fcStage">
+        <div class="fc-counter" id="fcCounter">0 / 0</div>
+        <div class="fc-scene">
+          <div class="fc-card" id="fcCard" tabindex="0" role="button" aria-pressed="false" data-i18n-aria="flipCard" aria-label="Flip card">
+            <div class="fc-face fc-front panel">
+              <div class="fc-tags">
+                <span class="chip" id="fcSubject"></span>
+                <span class="chip note" id="fcLesson"></span>
+              </div>
+              <div class="fc-body"><p class="fc-q" id="fcQuestion"></p></div>
+              <span class="fc-hint"><i class="fa-solid fa-hand-pointer"></i><span data-i18n="tapFlip">Tap to flip</span></span>
+            </div>
+            <div class="fc-face fc-back panel">
+              <div class="fc-tags">
+                <span class="chip gold-chip"><i class="fa-solid fa-circle-check"></i><span data-i18n="answer">Answer</span></span>
+              </div>
+              <div class="fc-body">
+                <p class="fc-a" id="fcAnswer"></p>
+                <div class="fc-exp" id="fcExpBox">
+                  <h4><i class="fa-solid fa-lightbulb"></i><span data-i18n="explanation">Explanation</span></h4>
+                  <p id="fcExplain"></p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="fc-controls">
+          <button class="btn" id="fcPrev" type="button"><i class="fa-solid fa-arrow-left"></i><span data-i18n="prev">Previous</span></button>
+          <button class="btn btn-gold" id="fcShuffle" type="button"><i class="fa-solid fa-shuffle"></i><span data-i18n="shuffle">Shuffle</span></button>
+          <button class="btn btn-primary" id="fcNext" type="button"><span data-i18n="next">Next</span><i class="fa-solid fa-arrow-right"></i></button>
+        </div>
+        <div class="fc-remove-row">
+          <button class="btn btn-danger btn-sm" id="fcRemove" type="button"><i class="fa-solid fa-trash-can"></i><span data-i18n="removeDeck">Remove from deck</span></button>
+        </div>
+      </div>
+
+      <div class="empty-state panel" id="fcEmpty" hidden>
+        <i class="fa-regular fa-clone"></i>
+        <p id="fcEmptyText"></p>
+      </div>
+    </div>
+
+    <!-- ============ VIEW 8: CHALLENGE SETUP (Phase 7) ============ -->
+    <div class="view" id="viewChSetup" hidden>
+      <button class="back-btn" id="btnChSetupBack" type="button">
+        <i class="fa-solid fa-arrow-left"></i><span data-i18n="backHome">Back to Home</span>
+      </button>
+      <header class="page-head">
+        <span class="card-icon"><i class="fa-solid fa-khanda"></i></span>
+        <div>
+          <h1 data-i18n="chSetupTitle">⚔️ Challenge a Friend</h1>
+          <p data-i18n="chSetupSub">Pass &amp; play on one device: players answer in turns, one question each.</p>
+        </div>
+      </header>
+
+      <section class="ch-setup panel">
+        <div class="ch-names">
+          <label class="ch-field">
+            <span><i class="fa-solid fa-user"></i><span data-i18n="chP1">Player 1</span></span>
+            <input type="text" id="chName1" maxlength="20" autocomplete="off" data-i18n-placeholder="chP1Ph" placeholder="Player 1">
+          </label>
+          <label class="ch-field">
+            <span><i class="fa-solid fa-user-group"></i><span data-i18n="chP2">Player 2</span></span>
+            <input type="text" id="chName2" maxlength="20" autocomplete="off" data-i18n-placeholder="chP2Ph" placeholder="Player 2">
+          </label>
+        </div>
+
+        <div class="ch-block">
+          <h4><i class="fa-solid fa-book"></i><span data-i18n="chSubject">Subject</span></h4>
+          <div class="seg seg-wrap" role="group" data-i18n-aria="chSubject" aria-label="Subject" id="chSubjects">
+            <button type="button" data-ch-subject="all" class="active" data-i18n="chAll">All Subjects</button>
+            <button type="button" data-ch-subject="anatomy" data-i18n="anatomy">Anatomy</button>
+            <button type="button" data-ch-subject="histology" data-i18n="histology">Histology</button>
+            <button type="button" data-ch-subject="physiology" data-i18n="physiology">Physiology</button>
+            <button type="button" data-ch-subject="biochemistry" data-i18n="biochemistry">Biochemistry</button>
+            <button type="button" data-ch-subject="uploads" data-uploads-only hidden data-i18n="myUploadsShort">📚 My uploads</button>
+          </div>
+        </div>
+
+        <div class="ch-block">
+          <h4><i class="fa-solid fa-list-ol"></i><span data-i18n="chCount">Number of questions</span></h4>
+          <div class="ch-count">
+            <button class="icon-btn" id="chMinus" type="button" aria-label="-"><i class="fa-solid fa-minus"></i></button>
+            <input type="number" id="chNum" min="2" max="50" step="2" value="10" inputmode="numeric" data-i18n-aria="chCount" aria-label="Number of questions">
+            <button class="icon-btn" id="chPlus" type="button" aria-label="+"><i class="fa-solid fa-plus"></i></button>
+          </div>
+          <p class="ch-hint" id="chCountHint"></p>
+        </div>
+
+        <button class="btn btn-primary btn-xl" id="btnChStart" type="button"><i class="fa-solid fa-play"></i><span data-i18n="chStart">Start Challenge</span></button>
+      </section>
+    </div>
+
+    <!-- ============ VIEW 9: CHALLENGE PLAY (Phase 7) ============ -->
+    <div class="view" id="viewChPlay" hidden>
+      <div class="ch-bar panel" id="chBar">
+        <button class="icon-btn" id="btnChExit" type="button" data-i18n-aria="exitChallenge" aria-label="Exit challenge"><i class="fa-solid fa-xmark"></i></button>
+        <div class="ch-player" id="chBox1">
+          <span class="ch-avatar">1</span>
+          <div class="ch-pinfo"><b id="chBarName1"></b><em id="chBarStreak1"></em></div>
+          <strong class="ch-pscore" id="chBarScore1">0</strong>
+        </div>
+        <div class="ch-vs"><span>VS</span><small id="chBarCounter">1 / 10</small></div>
+        <div class="ch-player" id="chBox2">
+          <strong class="ch-pscore" id="chBarScore2">0</strong>
+          <div class="ch-pinfo"><b id="chBarName2"></b><em id="chBarStreak2"></em></div>
+          <span class="ch-avatar">2</span>
+        </div>
+      </div>
+      <div class="progress ch-progress"><i id="chProgress"></i></div>
+
+      <div class="ch-turn" id="chTurn" aria-live="polite"></div>
+
+      <article class="q-card panel" id="chCard">
+        <div class="q-meta" id="chMeta"></div>
+        <h2 class="q-text" id="chText"></h2>
+        <ul class="options" id="chOptions"></ul>
+        <div class="feedback" id="chFeedback" hidden></div>
+      </article>
+
+      <div class="quiz-nav ch-nav">
+        <button class="btn btn-primary btn-xl" id="btnChNext" type="button" hidden><span id="chNextLabel"></span><i class="fa-solid fa-arrow-right"></i></button>
+      </div>
+    </div>
+
+    <!-- ============ VIEW 10: CHALLENGE WINNER (Phase 7) ============ -->
+    <div class="view" id="viewChWin" hidden>
+      <section class="ch-win panel" id="chWin">
+        <div class="ch-crown" id="chCrown"><i class="fa-solid fa-crown"></i></div>
+        <h1 id="chWinTitle"></h1>
+        <p class="ch-win-sub" id="chWinSub"></p>
+        <div class="ch-final">
+          <div class="ch-fcard" id="chF1">
+            <span class="ch-avatar">1</span><b class="ch-fname" id="chFName1"></b>
+            <strong class="ch-fscore" id="chFScore1">0</strong>
+            <ul class="ch-fstats" id="chFStats1"></ul>
+          </div>
+          <div class="ch-fcard" id="chF2">
+            <span class="ch-avatar">2</span><b class="ch-fname" id="chFName2"></b>
+            <strong class="ch-fscore" id="chFScore2">0</strong>
+            <ul class="ch-fstats" id="chFStats2"></ul>
+          </div>
+        </div>
+        <div class="res-actions">
+          <button class="btn btn-primary" id="btnChAgain" type="button"><i class="fa-solid fa-rotate-right"></i><span data-i18n="chPlayAgain">Play Again</span></button>
+          <button class="btn" id="btnChHome" type="button"><i class="fa-solid fa-house"></i><span data-i18n="backToHome">Back to Home</span></button>
+        </div>
+      </section>
+    </div>
+
+  </main>
+
+  <!-- ============ LESSON MODAL ============ -->
+  <div class="modal" id="lessonModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle" hidden>
+    <div class="modal-backdrop" id="modalBackdrop"></div>
+    <div class="modal-box">
+      <header class="modal-head">
+        <h3 id="modalTitle"><i class="fa-solid fa-book-open"></i><span data-i18n="lessonSource">From the lesson</span></h3>
+        <button class="icon-btn" id="modalClose" type="button" data-i18n-aria="close" aria-label="Close"><i class="fa-solid fa-xmark"></i></button>
+      </header>
+      <div class="modal-body">
+        <div class="modal-meta">
+          <span class="chip" id="modalLesson"></span>
+          <span class="chip gold-chip" id="modalPage" hidden></span>
+        </div>
+        <blockquote class="quote" id="modalQuote"></blockquote>
+      </div>
+      <footer class="modal-foot">
+        <button class="btn btn-primary" id="modalOk" type="button" data-i18n="close">Close</button>
+      </footer>
+    </div>
+  </div>
+
+  <!-- ============ EXAM INTRO MODAL (subject exam + full unit exam) ============ -->
+  <div class="modal" id="examModal" role="dialog" aria-modal="true" aria-labelledby="examModalTitle" hidden>
+    <div class="modal-backdrop" id="examModalBackdrop"></div>
+    <div class="modal-box">
+      <header class="modal-head">
+        <h3 id="examModalTitle"></h3>
+        <button class="icon-btn" id="examModalClose" type="button" data-i18n-aria="close" aria-label="Close"><i class="fa-solid fa-xmark"></i></button>
+      </header>
+      <div class="modal-body">
+        <ul class="exam-rules" id="examRules"></ul>
+        <div id="examHistoryWrap" hidden>
+          <h4 class="mini-title"><i class="fa-solid fa-clock-rotate-left"></i><span data-i18n="lastAttempts">Last attempts</span></h4>
+          <ul class="history-list" id="examHistory"></ul>
+        </div>
+      </div>
+      <footer class="modal-foot split">
+        <button class="btn" id="examCancel" type="button" data-i18n="cancel">Cancel</button>
+        <button class="btn btn-primary" id="examStart" type="button"><i class="fa-solid fa-play"></i><span data-i18n="start">Start</span></button>
+      </footer>
+    </div>
+  </div>
+
+  <!-- ============ UPLOAD MODAL (Phase 8) ============ -->
+  <div class="modal" id="uploadModal" role="dialog" aria-modal="true" aria-labelledby="uploadTitle" hidden>
+    <div class="modal-backdrop" id="uploadBackdrop"></div>
+    <div class="modal-box modal-lg">
+      <header class="modal-head">
+        <h3 id="uploadTitle"><i class="fa-solid fa-cloud-arrow-up"></i><span data-i18n="upTitle">Upload Your Own Lesson</span></h3>
+        <button class="icon-btn" id="uploadClose" type="button" data-i18n-aria="close" aria-label="Close"><i class="fa-solid fa-xmark"></i></button>
+      </header>
+      <div class="modal-body">
+        <div class="seg seg-wrap up-tabs" role="tablist" id="upTabs">
+          <button type="button" role="tab" data-up-tab="file" class="active"><i class="fa-solid fa-file-code"></i> <span data-i18n="upTabFile">Upload JSON File</span></button>
+          <button type="button" role="tab" data-up-tab="manual"><i class="fa-solid fa-keyboard"></i> <span data-i18n="upTabManual">Add Question Manually</span></button>
+        </div>
+
+        <!-- Tab 1: JSON file -->
+        <div class="up-pane" id="upPaneFile">
+          <p class="up-help" data-i18n="upHelp">Choose a .json file that follows the template. Your questions are checked first, then you can preview them before saving.</p>
+          <div class="up-drop">
+            <input type="file" id="upFile" accept=".json,application/json">
+            <label for="upFile" class="btn"><i class="fa-solid fa-folder-open"></i><span data-i18n="upChoose">Choose file</span></label>
+            <span class="up-fname" id="upFileName" data-i18n="upNoFile">No file chosen</span>
+          </div>
+          <div class="up-warn" id="upSizeWarn" hidden role="alert"></div>
+          <div class="up-btns">
+            <button class="btn btn-gold btn-sm" id="btnTemplate" type="button"><i class="fa-solid fa-download"></i><span data-i18n="upTemplate">📥 Download JSON Template</span></button>
+            <button class="btn btn-primary btn-sm" id="btnUpParse" type="button" disabled><i class="fa-solid fa-magnifying-glass-chart"></i><span data-i18n="upParse">📤 Upload</span></button>
+          </div>
+          <div class="up-errors" id="upErrors" hidden role="alert"></div>
+          <div class="up-preview" id="upPreview" hidden>
+            <h4 class="mini-title"><i class="fa-solid fa-eye"></i><span data-i18n="upPreviewTitle">Preview</span></h4>
+            <p class="up-summary" id="upPrevSummary"></p>
+            <div class="up-prev-list" id="upPrevList"></div>
+            <button class="btn btn-primary" id="btnUpSave" type="button"><i class="fa-solid fa-floppy-disk"></i><span data-i18n="upSave">Save to My Lessons</span></button>
+          </div>
+        </div>
+
+        <!-- Tab 2: manual entry -->
+        <div class="up-pane" id="upPaneManual" hidden>
+          <input type="hidden" id="mqEditId" value="">
+          <p class="up-note" id="mqModeNote" hidden></p>
+          <div class="mq-row">
+            <label class="fld-wrap"><span class="fld-label" data-i18n="mqSubject">Subject</span>
+              <select class="fld" id="mqSubject"></select></label>
+            <label class="fld-wrap"><span class="fld-label" data-i18n="mqLesson">Lesson</span>
+              <select class="fld" id="mqLesson"></select></label>
+          </div>
+          <div class="mq-new" id="mqNewSubjectBox" hidden>
+            <span class="fld-label"><i class="fa-solid fa-folder-plus"></i> <span data-i18n="mqNewSubjectName">New subject name</span></span>
+            <div class="mq-tri">
+              <input class="fld" id="mqNewSubAr" type="text" dir="auto" maxlength="60" placeholder="العربية *">
+              <input class="fld" id="mqNewSubFr" type="text" dir="auto" maxlength="60" placeholder="Français">
+              <input class="fld" id="mqNewSubEn" type="text" dir="auto" maxlength="60" placeholder="English">
+            </div>
+          </div>
+          <div class="mq-new" id="mqNewLessonBox" hidden>
+            <span class="fld-label"><i class="fa-solid fa-file-circle-plus"></i> <span data-i18n="mqNewLessonName">New lesson title</span></span>
+            <div class="mq-tri">
+              <input class="fld" id="mqNewLesAr" type="text" dir="auto" maxlength="80" placeholder="العربية *">
+              <input class="fld" id="mqNewLesFr" type="text" dir="auto" maxlength="80" placeholder="Français">
+              <input class="fld" id="mqNewLesEn" type="text" dir="auto" maxlength="80" placeholder="English">
+            </div>
+          </div>
+
+          <div class="seg mq-langs" role="group" aria-label="Language" id="mqLangTabs">
+            <button type="button" data-mq-lang="ar" class="active">العربية</button>
+            <button type="button" data-mq-lang="fr">Français</button>
+            <button type="button" data-mq-lang="en">English</button>
+          </div>
+          
+          <div class="mq-pane" data-mq-pane="ar">
+            <label class="fld-wrap"><span class="fld-label"><span data-i18n="mqQuestion">Question</span> <em class="req" >*</em><em class="opt-tag" hidden data-i18n="optional">(optional)</em></span>
+              <textarea class="fld" id="mqQ_ar" rows="3" dir="auto" maxlength="1500"></textarea></label>
+            <div class="fld-label"><span data-i18n="mqOptions">Answer options</span></div>
+            <div class="mq-opts">
+              <label class="mq-opt"><b class="opt-key">A</b><input class="fld" type="text" id="mqO_ar_0" dir="auto" maxlength="400" data-lang-field="ar"></label>
+              <label class="mq-opt"><b class="opt-key">B</b><input class="fld" type="text" id="mqO_ar_1" dir="auto" maxlength="400" data-lang-field="ar"></label>
+              <label class="mq-opt"><b class="opt-key">C</b><input class="fld" type="text" id="mqO_ar_2" dir="auto" maxlength="400" data-lang-field="ar"></label>
+              <label class="mq-opt"><b class="opt-key">D</b><input class="fld" type="text" id="mqO_ar_3" dir="auto" maxlength="400" data-lang-field="ar"></label>
+            </div>
+            <label class="fld-wrap"><span class="fld-label"><span data-i18n="mqExplanation">Explanation</span> <em class="opt-tag" data-i18n="optional">(optional)</em></span>
+              <textarea class="fld" id="mqE_ar" rows="3" dir="auto" maxlength="2000"></textarea></label>
+          </div>
+          <div class="mq-pane" data-mq-pane="fr" hidden>
+            <label class="fld-wrap"><span class="fld-label"><span data-i18n="mqQuestion">Question</span> <em class="req" hidden>*</em><em class="opt-tag"  data-i18n="optional">(optional)</em></span>
+              <textarea class="fld" id="mqQ_fr" rows="3" dir="auto" maxlength="1500"></textarea></label>
+            <div class="fld-label"><span data-i18n="mqOptions">Answer options</span></div>
+            <div class="mq-opts">
+              <label class="mq-opt"><b class="opt-key">A</b><input class="fld" type="text" id="mqO_fr_0" dir="auto" maxlength="400" data-lang-field="fr"></label>
+              <label class="mq-opt"><b class="opt-key">B</b><input class="fld" type="text" id="mqO_fr_1" dir="auto" maxlength="400" data-lang-field="fr"></label>
+              <label class="mq-opt"><b class="opt-key">C</b><input class="fld" type="text" id="mqO_fr_2" dir="auto" maxlength="400" data-lang-field="fr"></label>
+              <label class="mq-opt"><b class="opt-key">D</b><input class="fld" type="text" id="mqO_fr_3" dir="auto" maxlength="400" data-lang-field="fr"></label>
+            </div>
+            <label class="fld-wrap"><span class="fld-label"><span data-i18n="mqExplanation">Explanation</span> <em class="opt-tag" data-i18n="optional">(optional)</em></span>
+              <textarea class="fld" id="mqE_fr" rows="3" dir="auto" maxlength="2000"></textarea></label>
+          </div>
+          <div class="mq-pane" data-mq-pane="en" hidden>
+            <label class="fld-wrap"><span class="fld-label"><span data-i18n="mqQuestion">Question</span> <em class="req" hidden>*</em><em class="opt-tag"  data-i18n="optional">(optional)</em></span>
+              <textarea class="fld" id="mqQ_en" rows="3" dir="auto" maxlength="1500"></textarea></label>
+            <div class="fld-label"><span data-i18n="mqOptions">Answer options</span></div>
+            <div class="mq-opts">
+              <label class="mq-opt"><b class="opt-key">A</b><input class="fld" type="text" id="mqO_en_0" dir="auto" maxlength="400" data-lang-field="en"></label>
+              <label class="mq-opt"><b class="opt-key">B</b><input class="fld" type="text" id="mqO_en_1" dir="auto" maxlength="400" data-lang-field="en"></label>
+              <label class="mq-opt"><b class="opt-key">C</b><input class="fld" type="text" id="mqO_en_2" dir="auto" maxlength="400" data-lang-field="en"></label>
+              <label class="mq-opt"><b class="opt-key">D</b><input class="fld" type="text" id="mqO_en_3" dir="auto" maxlength="400" data-lang-field="en"></label>
+            </div>
+            <label class="fld-wrap"><span class="fld-label"><span data-i18n="mqExplanation">Explanation</span> <em class="opt-tag" data-i18n="optional">(optional)</em></span>
+              <textarea class="fld" id="mqE_en" rows="3" dir="auto" maxlength="2000"></textarea></label>
+          </div>
+
+          <fieldset class="mq-correct">
+            <legend class="fld-label" data-i18n="mqCorrect">Correct answer</legend>
+            <label class="radio"><input type="radio" name="mqCorrect" value="0" checked><span>A</span></label>
+            <label class="radio"><input type="radio" name="mqCorrect" value="1"><span>B</span></label>
+            <label class="radio"><input type="radio" name="mqCorrect" value="2"><span>C</span></label>
+            <label class="radio"><input type="radio" name="mqCorrect" value="3"><span>D</span></label>
+          </fieldset>
+
+          <div class="mq-row">
+            <label class="fld-wrap"><span class="fld-label"><span data-i18n="mqPage">Page number</span> <em class="opt-tag" data-i18n="optional">(optional)</em></span>
+              <input class="fld" id="mqPage" type="number" min="1" max="9999" inputmode="numeric"></label>
+            <label class="fld-wrap"><span class="fld-label"><span data-i18n="mqQuote">Quote from the lesson</span> <em class="opt-tag" data-i18n="optional">(optional)</em></span>
+              <textarea class="fld" id="mqQuote" rows="2" dir="auto" maxlength="1500"></textarea></label>
+          </div>
+          <div class="up-errors" id="mqError" hidden role="alert"></div>
+          <div class="up-btns">
+            <button class="btn btn-primary btn-sm" id="btnMqSave" type="button"><i class="fa-solid fa-floppy-disk"></i><span data-i18n="mqSave">Save Question</span></button>
+            <button class="btn btn-gold btn-sm" id="btnMqAnother" type="button"><i class="fa-solid fa-plus"></i><span data-i18n="mqAnother">Save &amp; add another</span></button>
+          </div>
+        </div>
+      </div>
+      <footer class="modal-foot">
+        <button class="btn" id="uploadDone" type="button" data-i18n="close">Close</button>
+      </footer>
+    </div>
+  </div>
+
+  <!-- ============ EDIT UPLOADED LESSON MODAL (Phase 8) ============ -->
+  <div class="modal" id="editLessonModal" role="dialog" aria-modal="true" aria-labelledby="elHeading" hidden>
+    <div class="modal-backdrop" id="elBackdrop"></div>
+    <div class="modal-box modal-lg">
+      <header class="modal-head">
+        <h3 id="elHeading"><i class="fa-solid fa-pen-to-square"></i><span data-i18n="elTitle">Edit lesson</span></h3>
+        <button class="icon-btn" id="elClose" type="button" data-i18n-aria="close" aria-label="Close"><i class="fa-solid fa-xmark"></i></button>
+      </header>
+      <div class="modal-body">
+        <input type="hidden" id="elLessonId" value="">
+        <span class="fld-label" data-i18n="elLessonTitle">Lesson title</span>
+        <div class="mq-tri">
+          <input class="fld" id="elTitleAr" type="text" dir="auto" maxlength="80" placeholder="العربية *">
+          <input class="fld" id="elTitleFr" type="text" dir="auto" maxlength="80" placeholder="Français">
+          <input class="fld" id="elTitleEn" type="text" dir="auto" maxlength="80" placeholder="English">
+        </div>
+        <div class="up-errors" id="elError" hidden role="alert"></div>
+        <h4 class="mini-title el-qhead"><i class="fa-solid fa-list"></i><span data-i18n="elQuestions">Questions</span> <em class="count" id="elQCount">0</em></h4>
+        <div class="el-qlist" id="elQList"></div>
+        <button class="btn btn-up btn-sm" id="elAddQ" type="button"><i class="fa-solid fa-plus"></i><span data-i18n="elAddQ">Add a question to this lesson</span></button>
+      </div>
+      <footer class="modal-foot split">
+        <button class="btn" id="elCancel" type="button" data-i18n="cancel">Cancel</button>
+        <button class="btn btn-primary" id="elSave" type="button"><i class="fa-solid fa-floppy-disk"></i><span data-i18n="aeSave">Save</span></button>
+      </footer>
+    </div>
+  </div>
+
+  <!-- ============ SETTINGS MODAL (Phase 7) ============ -->
+  <div class="modal" id="settingsModal" role="dialog" aria-modal="true" aria-labelledby="settingsTitle" hidden>
+    <div class="modal-backdrop" id="settingsBackdrop"></div>
+    <div class="modal-box modal-sm">
+      <header class="modal-head">
+        <h3 id="settingsTitle"><i class="fa-solid fa-gear"></i><span data-i18n="settingsTitle">Settings</span></h3>
+        <button class="icon-btn" id="settingsClose" type="button" data-i18n-aria="close" aria-label="Close"><i class="fa-solid fa-xmark"></i></button>
+      </header>
+      <div class="modal-body">
+        <div class="danger-zone">
+          <h4><i class="fa-solid fa-triangle-exclamation"></i><span data-i18n="dangerZone">Danger zone</span></h4>
+          <p data-i18n="resetAllDesc">Erases all progress on this device: answers, exam history, wrong questions, flashcards and annotations. Your language choice is kept.</p>
+          <button class="btn btn-danger" id="btnResetAll" type="button"><i class="fa-solid fa-trash-can"></i><span data-i18n="resetAll">Reset all data</span></button>
+        </div>
+      </div>
+      <footer class="modal-foot">
+        <button class="btn btn-primary" id="settingsOk" type="button" data-i18n="close">Close</button>
+      </footer>
+    </div>
+  </div>
+
+  <canvas id="confettiCanvas" aria-hidden="true"></canvas>
+
+  <!-- ============ CONFIRM MODAL (submit / exit / reset) ============ -->
+  <div class="modal" id="confirmModal" role="alertdialog" aria-modal="true" aria-labelledby="confirmTitle" hidden>
+    <div class="modal-backdrop" id="confirmBackdrop"></div>
+    <div class="modal-box modal-sm">
+      <header class="modal-head">
+        <h3 id="confirmTitle"><i class="fa-solid fa-circle-question"></i><span id="confirmTitleText"></span></h3>
+      </header>
+      <div class="modal-body"><p class="confirm-text" id="confirmText"></p></div>
+      <footer class="modal-foot split">
+        <button class="btn" id="confirmNo" type="button"></button>
+        <button class="btn btn-primary" id="confirmYes" type="button"></button>
+      </footer>
+    </div>
+  </div>
+
+  <!-- Phase 5: off-screen stage rendered by html2canvas, plus busy overlay -->
+  <div class="pdf-stage" id="pdfStage" aria-hidden="true"></div>
+  <div class="pdf-busy" id="pdfBusy" hidden role="status" aria-live="polite">
+    <div class="pdf-busy-box"><span class="spinner" aria-hidden="true"></span><p id="pdfBusyText">Generating PDF…</p></div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <!-- Fixed footer: sits above the modal overlay (z-index 90), so it is visible on every view -->
+  <footer class="footer">
+    <span>Designed by <b>HALIMA Meriem</b></span>
+    <i class="dot"></i>
+    <span lang="ar" dir="rtl">صمم من طرف <b>حليمة مريم</b></span>
+    <i class="dot"></i>
+    <span>Conçu par <b>HALIMA Meriem</b></span>
+  </footer>
+
+  <!-- Phase 7: challenge mode, stats dashboard and reset are wired in app.js -->
+  <!-- Phase 5: PDF export (jsPDF + html2canvas; html2canvas renders Arabic text correctly) -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+  <script src="translations.js"></script>
+  <script src="data-anatomy.js"></script>
+  <script src="data-histology.js"></script>
+  <script src="data-physiology.js"></script>
+  <script src="data-biochemistry.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
